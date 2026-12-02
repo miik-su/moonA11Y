@@ -1,0 +1,11 @@
+import {
+  "miik-su/moona11y/model",
+  "miik-su/moona11y/semantic",
+  "miik-su/moona11y/name",
+  "miik-su/moona11y/aria",
+  "miik-su/moona11y/engine",
+}
+
+import {
+  "miik-su/moona11y/parser",
+} for "test"

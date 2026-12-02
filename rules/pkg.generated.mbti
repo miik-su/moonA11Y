@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "miik-su/moona11y/rules"
+
+import {
+  "miik-su/moona11y/engine",
+}
+
+// Values
+pub fn register_aria(@engine.Registry) -> Unit
+
+pub fn register_html(@engine.Registry) -> Unit
+
+pub fn registry() -> @engine.Registry
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
