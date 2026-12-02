@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "miik-su/moona11y/contrast"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn parse(String) -> Color raise ColorError
+
+pub fn passes(Double, aaa? : Bool, large? : Bool) -> Bool
+
+pub fn ratio(Color, Color) -> Double
+
+// Errors
+#derive(@debug.Debug)
+pub(all) suberror ColorError {
+  InvalidColor(String)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Color {
+  r : Int32
+  g : Int32
+  b : Int32
+}
+pub fn Color::luminance(Self) -> Double
+pub fn Color::rgb(Int32, Int32, Int32) -> Self raise ColorError
+
+// Type aliases
+
+// Traits

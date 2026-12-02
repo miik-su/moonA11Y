@@ -1,0 +1,5 @@
+import {
+  "moonbitlang/core/string",
+  "moonbitlang/core/math",
+  "miik-su/moona11y/model",
+}
