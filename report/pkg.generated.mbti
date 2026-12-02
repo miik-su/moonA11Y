@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "miik-su/moona11y/report"
+
+import {
+  "miik-su/moona11y/engine",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub const VERSION : String = "0.1.0"
+
+pub fn fails(Array[@engine.Finding], threshold? : @engine.Severity) -> Bool
+
+pub fn json(Array[@engine.Finding], source? : String, recovery_errors? : Int32) -> @json.Json
+
+pub fn text(Array[@engine.Finding], source? : String, recovery_errors? : Int32) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
