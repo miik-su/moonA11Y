@@ -30,6 +30,7 @@ HTML 错误恢复本身不导致失败；其数量单独写入报告。
 - [限制与安全边界](docs/limitations.md)
 - [设计来源与许可证](docs/ecosystem.md)、[NOTICE](NOTICE)
 - [验证方法与证据](docs/testing.md)
+- [本地验证与性能记录](docs/verification.md)、[申报说明草稿](docs/submission.md)
 - [逐阶段计划](docs/implementation.md)
 
 按功能分别提交，避免将代码量或提交数当作标准符合性的证明。

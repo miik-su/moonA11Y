@@ -20,3 +20,12 @@ Each stage is a separate, reviewable commit with focused validation.
 
 No full test suite is run for this request. Compiler checks, individual package tests,
 and selected end-to-end cases are used. Competition acceptance is not claimed.
+
+## Delivery status
+
+Stages 1–14 have concrete source, interfaces, examples or evidence in the repo.
+The initial release implements a documented static subset; completing a stage
+does not mean complete implementation of all W3C semantics. See limitations.md
+for remaining compatibility work and verification.md for measured results.
+The initial design's larger test-count goals and independent human review remain
+future work; they have not been silently treated as completed acceptance criteria.

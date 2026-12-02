@@ -17,6 +17,10 @@ when implemented; subsequent changes rerun only affected cases/packages.
   process invocations, JSON parsing and exit codes 0/1/2/3. Timeout per process:
   30 seconds. Output overwrite refusal is also tested against README.md.
 - `moon fmt --check` and `moon info`: formatting and generated public interfaces.
+- `moon run cmd/benchmark --release`: bounded synthetic labelled-control trees,
+  warmup and three elapsed-time samples at each size; no full test-suite run.
+
+Recorded results are in [verification.md](verification.md).
 
 CI deliberately selects critical name/ARIA/contrast/CLI packages plus the smoke
 script. It does not run `moon test` without a package selector. CI uses the latest

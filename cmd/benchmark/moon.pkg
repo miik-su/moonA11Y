@@ -1,0 +1,7 @@
+import {
+  "miik-su/moona11y" @a11y,
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "js"
