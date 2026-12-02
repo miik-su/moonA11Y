@@ -1,0 +1,69 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "miik-su/moona11y/engine"
+
+import {
+  "miik-su/moona11y/model",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct Config {
+  disabled : Array[String]
+  overrides : Map[String, Severity]
+  minimum : Severity
+}
+pub fn Config::new() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Diagnostic {
+  node : Int32
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Finding {
+  rule_id : String
+  severity : Severity
+  node : Int32
+  element : String
+  message : String
+  recommendation : String
+  standard_reference : String
+}
+
+pub struct Registry {
+  rules : Array[Rule]
+}
+pub fn Registry::analyze(Self, @model.Document, config? : Config) -> Array[Finding]
+pub fn Registry::find(Self, String) -> Rule?
+pub fn Registry::new() -> Self
+pub fn Registry::register(Self, Rule) -> Bool
+pub fn Registry::rules(Self) -> Array[Rule]
+pub fn Registry::validate_config(Self, Config) -> String?
+
+pub(all) struct Rule {
+  id : String
+  title : String
+  severity : Severity
+  standard : String
+  recommendation : String
+  applicability : String
+  check : (@model.Document) -> Array[Diagnostic]
+}
+
+#derive(Compare, Eq, @debug.Debug)
+pub(all) enum Severity {
+  Info
+  Warning
+  Error
+}
+pub fn Severity::text(Self) -> String
+
+// Type aliases
+
+// Traits
