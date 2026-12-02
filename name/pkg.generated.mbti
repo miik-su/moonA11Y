@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "miik-su/moona11y/name"
+
+import {
+  "miik-su/moona11y/model",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn compute(@model.Document, Int32) -> Name
+
+pub fn description(@model.Document, Int32) -> Name
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Name {
+  text : String
+  source : String
+  truncated : Bool
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,8 @@
+import {
+  "miik-su/moona11y/model",
+  "miik-su/moona11y/semantic",
+}
+
+import {
+  "miik-su/moona11y/parser",
+} for "test"
