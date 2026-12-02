@@ -37,7 +37,7 @@ pub(all) struct Finding {
 }
 
 pub struct Registry {
-  rules : Array[Rule]
+  // private fields
 }
 pub fn Registry::analyze(Self, @model.Document, config? : Config) -> Array[Finding]
 pub fn Registry::find(Self, String) -> Rule?

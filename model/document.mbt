@@ -10,9 +10,9 @@ pub(all) struct Node {
 ///|
 #derive(Debug)
 pub struct Document {
-  nodes : Array[Node]
-  children : Array[Array[Int32]]
-  ids : Map[String, Int32]
+  priv nodes : Array[Node]
+  priv children : Array[Array[Int32]]
+  priv ids : Map[String, Int32]
 }
 
 ///|
@@ -113,7 +113,7 @@ pub fn tokens(value : String) -> Array[String] {
   let word = StringBuilder()
   for c in value {
     if c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\u{000C}' {
-      if word.to_string() != "" {
+      if !word.is_empty() {
         out.push(word.to_string())
         word.reset()
       }
@@ -121,7 +121,7 @@ pub fn tokens(value : String) -> Array[String] {
       word.write_char(c)
     }
   }
-  if word.to_string() != "" {
+  if !word.is_empty() {
     out.push(word.to_string())
   }
   out

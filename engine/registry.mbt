@@ -47,7 +47,7 @@ pub(all) struct Finding {
 
 ///|
 pub struct Registry {
-  rules : Array[Rule]
+  priv rules : Array[Rule]
 }
 
 ///|

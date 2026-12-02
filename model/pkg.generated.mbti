@@ -19,9 +19,7 @@ pub(all) suberror InputError {
 // Types and methods
 #derive(@debug.Debug)
 pub struct Document {
-  nodes : Array[Node]
-  children : Array[Array[Int32]]
-  ids : Map[String, Int32]
+  // private fields
 }
 pub fn Document::attr(Self, Int32, String) -> String?
 pub fn Document::by_id(Self, String) -> Int32?
