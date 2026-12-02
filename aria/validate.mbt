@@ -35,7 +35,14 @@ pub fn validate(doc : @model.Document) -> Array[Issue] {
             message: "Unknown ARIA attribute: " + key,
           })
         Some(p) => {
-          if !valid_value(p, value) {
+          let mixed_forbidden = key == "aria-checked" &&
+            value == "mixed" &&
+            (
+              role == Some("radio") ||
+              role == Some("switch") ||
+              role == Some("menuitemradio")
+            )
+          if !valid_value(p, value) || mixed_forbidden {
             out.push({
               rule_id: "ARIA003",
               node: i,
@@ -70,8 +77,16 @@ pub fn validate(doc : @model.Document) -> Array[Issue] {
         let native_satisfies = (
             r == "heading" && @semantic.native_role(doc, i) == Some("heading")
           ) ||
-          ((r == "checkbox" || r == "radio") && n.tag == "input") ||
-          ((r == "slider" || r == "spinbutton") && n.tag == "input")
+          (
+            (
+              r == "checkbox" ||
+              r == "radio" ||
+              r == "slider" ||
+              r == "spinbutton"
+            ) &&
+            n.tag == "input" &&
+            @semantic.native_role(doc, i) == Some(r)
+          )
         if !native_satisfies && doc.attr(i, key) is None {
           out.push({
             rule_id: "ARIA005",

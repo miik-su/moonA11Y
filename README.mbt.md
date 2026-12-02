@@ -1,8 +1,11 @@
 # Library quick start
 
 ```mbt check
+///|
 test "analyze a complete document" {
-  let result = @moona11y.analyze("<!doctype html><html lang=en><h1>Demo</h1><button>Save</button>")
+  let result = @moona11y.analyze(
+    "<!doctype html><html lang=en><h1>Demo</h1><button>Save</button>",
+  )
   assert_eq(result.findings.length(), 0)
 }
 ```
