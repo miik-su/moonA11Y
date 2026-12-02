@@ -1,0 +1,5 @@
+import {
+  "miik-su/moona11y" @a11y,
+  "miik-su/moona11y/report",
+  "miik-su/moona11y/contrast",
+}

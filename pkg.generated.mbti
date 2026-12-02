@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "miik-su/moona11y"
+
+import {
+  "miik-su/moona11y/engine",
+  "miik-su/moona11y/model",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn analyze(String, config? : @engine.Config) -> Analysis raise @model.InputError
+
+pub fn default_registry() -> @engine.Registry
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub struct Analysis {
+  findings : Array[@engine.Finding]
+  recovery_errors : Int32
+  nodes : Int32
+}
+
+// Type aliases
+pub using @engine {type Config}
+
+pub using @engine {type Diagnostic}
+
+pub using @engine {type Finding}
+
+pub using @engine {type Registry}
+
+pub using @engine {type Rule}
+
+pub using @engine {type Severity}
+
+// Traits

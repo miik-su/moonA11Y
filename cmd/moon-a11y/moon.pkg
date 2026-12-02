@@ -1,0 +1,7 @@
+import {
+  "miik-su/moona11y/cli",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "js"

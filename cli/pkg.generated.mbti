@@ -1,0 +1,15 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "miik-su/moona11y/cli"
+
+// Values
+pub const HELP : String = "moon-a11y check FILE... [--format text|json] [--severity info|warning|error]\n                      [--disable RULE] [--output PATH]\nmoon-a11y rules | version | help\nmoon-a11y contrast COLOR COLOR\nExit: 0 success, 1 findings/contrast failure, 2 arguments, 3 input/output failure"
+
+pub fn execute(Array[String], read~ : (String) -> String?, write~ : (String, String) -> Bool, emit~ : (String) -> Unit) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
