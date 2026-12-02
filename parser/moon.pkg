@@ -1,0 +1,4 @@
+import {
+  "miik-su/moona11y/model",
+  "moonbit-community/html",
+}

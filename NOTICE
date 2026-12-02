@@ -1,0 +1,7 @@
+MoonA11y original code is MIT licensed.
+Dependency: moonbit-community/html 0.2.4, Apache-2.0
+Source: https://github.com/moonbit-community/html5-mbt
+Transitive dependency: moonbitlang/x 0.5.7, Apache-2.0
+Source: https://github.com/moonbitlang/x
+MoonBit core is Apache-2.0. Dependencies are resolved by moon, not vendored.
+No third-party rule implementation or test corpus is copied.

@@ -12,7 +12,7 @@ pub fn tokens(String) -> Array[String]
 
 // Errors
 #derive(@debug.Debug)
-pub suberror InputError {
+pub(all) suberror InputError {
   InvalidInput(String)
 }
 

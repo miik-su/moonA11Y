@@ -17,7 +17,7 @@ pub struct Document {
 
 ///|
 #derive(Debug)
-pub suberror InputError {
+pub(all) suberror InputError {
   InvalidInput(String)
 }
 
