@@ -1,0 +1,20 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "miik-su/moona11y/keyboard"
+
+import {
+  "miik-su/moona11y/engine",
+  "miik-su/moona11y/model",
+}
+
+// Values
+pub fn check(@model.Document, String) -> Array[@engine.Diagnostic]
+
+pub fn register(@engine.Registry) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
