@@ -1,0 +1,25 @@
+name: Focused verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  critical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: hustcer/setup-moonbit@v1
+      - run: moon version --all
+      - run: moon update
+      - run: moon check --deny-warn
+      - run: moon fmt --check
+      - run: moon test -p name
+      - run: moon test -p aria
+      - run: moon test -p contrast
+      - run: moon test -p cli
+      - run: moon run scripts/smoke.mbtx

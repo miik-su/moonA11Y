@@ -1,0 +1,32 @@
+----
+import {
+  "moonbitlang/async@0.22.6",
+  "moonbitlang/async@0.22.6/shell",
+  "moonbitlang/core/json",
+}
+----
+
+async fn main {
+  let built = @shell.Cmd("moon", ["build", "cmd/moon-a11y", "--target", "js", "--release"]).output(timeout_ms=60000)
+  built.check()
+  let program = "_build/js/release/build/cmd/moon-a11y/moon-a11y.js"
+  let cases = [
+    (["version"], 0),
+    (["check", "examples/valid.html"], 0),
+    (["check", "examples/invalid.html", "--format", "json"], 1),
+    (["check", "examples/valid.html", "--format", "xml"], 2),
+    (["check", "does-not-exist.html"], 3),
+    (["check", "examples/valid.html", "--output", "README.md"], 3),
+    (["contrast", "#000", "#fff"], 0),
+    (["contrast", "#777", "#777"], 1),
+    (["check", "examples/valid.html", "examples/invalid.html", "--format", "json"], 1),
+  ]
+  for (args, expected) in cases {
+    let output = @shell.Cmd("node", [program] + args).output(timeout_ms=30000, max_output_bytes=1048576)
+    assert_eq(output.exit_code(), expected)
+    if args.contains("json") {
+      let _ = @json.parse(output.stdout())
+    }
+    println("PASS exit=\{expected} \{args.join(" ")}")
+  }
+}
