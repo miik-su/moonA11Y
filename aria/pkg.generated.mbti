@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "miik-su/moona11y/aria"
+
+import {
+  "miik-su/moona11y/model",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn property(String) -> Property?
+
+pub fn required(String) -> Array[String]
+
+pub fn supports(String, String) -> Bool?
+
+pub fn valid_value(Property, String) -> Bool
+
+pub fn validate(@model.Document) -> Array[Issue]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Issue {
+  rule_id : String
+  node : Int32
+  message : String
+}
+
+#derive(@debug.Debug)
+pub(all) struct Property {
+  name : String
+  kind : ValueKind
+  global : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ValueKind {
+  Text
+  Boolean
+  Tristate
+  Integer
+  Number
+  Tokens(Array[String])
+  Reference
+  References
+}
+
+// Type aliases
+
+// Traits
