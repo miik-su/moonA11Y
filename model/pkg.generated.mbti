@@ -1,0 +1,44 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "miik-su/moona11y/model"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn normalize(String) -> String
+
+pub fn tokens(String) -> Array[String]
+
+// Errors
+#derive(@debug.Debug)
+pub suberror InputError {
+  InvalidInput(String)
+}
+
+// Types and methods
+#derive(@debug.Debug)
+pub struct Document {
+  nodes : Array[Node]
+  children : Array[Array[Int32]]
+  ids : Map[String, Int32]
+}
+pub fn Document::attr(Self, Int32, String) -> String?
+pub fn Document::by_id(Self, String) -> Int32?
+pub fn Document::children(Self, Int32) -> Array[Int32]
+pub fn Document::hidden(Self, Int32) -> Bool
+pub fn Document::length(Self) -> Int32
+pub fn Document::new(Array[Node], max_nodes? : Int32, max_depth? : Int32) -> Self raise InputError
+pub fn Document::node(Self, Int32) -> Node?
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Node {
+  tag : String
+  attributes : Map[String, String]
+  text : String
+  parent : Int32?
+}
+
+// Type aliases
+
+// Traits
