@@ -13,6 +13,7 @@ pub struct Document {
   priv nodes : Array[Node]
   priv children : Array[Array[Int32]]
   priv ids : Map[String, Int32]
+  priv labels : Map[Int32, Array[Int32]]
 }
 
 ///|
@@ -62,7 +63,52 @@ pub fn Document::new(
       ids[id] = i
     }
   }
-  { nodes: copied, children, ids, }
+  let labels : Map[Int32, Array[Int32]] = Map([])
+  let implicit_targets : Map[Int32, Int32] = Map([])
+  for i, node in copied {
+    if !is_labelable(node) {
+      continue
+    }
+    for parent = node.parent; parent is Some(j); {
+      let ancestor = copied[j]
+      if ancestor.tag == "label" &&
+        !ancestor.attributes.contains("for") &&
+        !implicit_targets.contains(j) {
+        implicit_targets[j] = i
+      }
+      continue ancestor.parent
+    }
+  }
+  for i, node in copied {
+    if node.tag != "label" {
+      continue
+    }
+    let target = match node.attributes.get("for") {
+      Some(id) => ids.get(id).filter(j => is_labelable(copied[j]))
+      None => implicit_targets.get(i)
+    }
+    if target is Some(j) {
+      let associated = labels.get(j).unwrap_or_else(() => [])
+      associated.push(i)
+      labels[j] = associated
+    }
+  }
+  { nodes: copied, children, ids, labels, }
+}
+
+///|
+fn is_labelable(node : Node) -> Bool {
+  match node.tag {
+    "button" | "meter" | "output" | "progress" | "select" | "textarea" => true
+    "input" => node.attributes.get("type").unwrap_or("").to_lower() != "hidden"
+    _ => false
+  }
+}
+
+///|
+/// Associated HTML labels in document order.
+pub fn Document::labels(self : Document, index : Int32) -> Array[Int32] {
+  self.labels.get(index).map(items => items.copy()).unwrap_or_else(() => [])
 }
 
 ///|

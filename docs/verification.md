@@ -28,9 +28,9 @@ and measures three full HTML-to-findings analyses, asserting zero findings.
 | 500 | 2505 | 35217 | 154.220, 157.539, 155.553 |
 
 These are local measurements, not speed guarantees or cross-tool comparisons.
-The current native-label lookup scans the document per control and is an
-optimization candidate for large forms. No memory-use or deadline guarantee
-is claimed. The smoke process timeout is a test harness bound, not an engine API.
+Those samples predate the native-label index. After indexing, the same
+2,505-node fixture took 28.498, 30.336 and 24.489 milliseconds locally.
+The smoke process timeout bounds the test harness only.
 
 All implementation and tests were AI-assisted. Human review and independent
 browser differential testing have not been performed. The limits and supported

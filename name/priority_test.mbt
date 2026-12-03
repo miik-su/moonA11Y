@@ -25,6 +25,11 @@ test "name priority table from author native and content sources" {
       "<label for=t>First</label><label for=t>Second</label><input id=t>", "First Second",
     ),
     ("<label>Wrapped<input id=t></label>", "Wrapped"),
+    ("<label>First only<input><input id=t title=Second></label>", "Second"),
+    ("<label><input type=HIDDEN>Visible<input id=t></label>", "Visible"),
+    (
+      "<label for=t>Button label</label><button id=t>Content</button>", "Button label",
+    ),
     ("<label for=other>Wrong<input id=t title=Fallback></label>", "Fallback"),
     ("<img id=t alt=Picture title=Wrong>", "Picture"),
     ("<img id=t aria-label=Author alt=Wrong>", "Author"),

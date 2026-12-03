@@ -81,30 +81,17 @@ fn Context::calculate(
       return (@model.normalize(alt), "alt")
     }
   }
-  if n.tag == "input" ||
+  if n.tag == "button" ||
+    n.tag == "input" ||
     n.tag == "textarea" ||
     n.tag == "select" ||
     n.tag == "meter" ||
     n.tag == "progress" ||
     n.tag == "output" {
     let labels : Array[String] = []
-    for j in 0..<self.doc.length() {
-      if self.doc.node(j) is Some(l) && l.tag == "label" {
-        let explicit = l.attributes.get("for")
-        let mut wraps = false
-        for parent = n.parent; parent is Some(p); {
-          if p == j {
-            wraps = true
-            break
-          }
-          continue self.doc.node(p).bind(x => x.parent)
-        }
-        if (explicit is Some(id) && id != "" && self.doc.by_id(id) == Some(i)) ||
-          (explicit is None && wraps) {
-          let (label, _) = self.compute(j, false, true, Some(i))
-          labels.push(label)
-        }
-      }
+    for j in self.doc.labels(i) {
+      let (label, _) = self.compute(j, false, true, Some(i))
+      labels.push(label)
     }
     let label = @model.normalize(labels.join(" "))
     if label != "" {

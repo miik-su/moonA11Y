@@ -25,6 +25,7 @@ pub fn Document::attr(Self, Int32, String) -> String?
 pub fn Document::by_id(Self, String) -> Int32?
 pub fn Document::children(Self, Int32) -> Array[Int32]
 pub fn Document::hidden(Self, Int32) -> Bool
+pub fn Document::labels(Self, Int32) -> Array[Int32]
 pub fn Document::length(Self) -> Int32
 pub fn Document::new(Array[Node], max_nodes? : Int32, max_depth? : Int32) -> Self raise InputError
 pub fn Document::node(Self, Int32) -> Node?
