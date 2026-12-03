@@ -27,11 +27,14 @@ browser accessibility tree, WCAG certification or screen reader simulator.
   with separators, which may differ from browser text alternatives.
 - ARIA: concrete 1.2 role token fallback, property/value definitions, selected
   role compatibility and required properties, naming prohibitions for mapped
-  roles, missing/repeated IDREFs and selected explicit ownership conflicts.
-  Compatibility returns unknown for roles without metadata. No complete role
-  ownership/context, implicit state inheritance, presentational-role conflict
-  resolution, or ARIA-in-HTML prohibited-role matrix. aria-description is
-  supported as an extension; it is not a 1.2 conformance claim.
+  roles, missing/repeated IDREFs and invalid ownership edges. Required context
+  and owned-role checks target explicit ARIA roles and recognize mapped native
+  containers and children. Missing owned roles are deferred during aria-busy.
+  Compatibility returns unknown for roles without metadata. The static checks
+  model selected role relationships, implicit roles and HTML hidden states.
+  Remaining coverage includes implicit state inheritance, full presentational
+  role conflict resolution and the ARIA-in-HTML prohibited-role matrix.
+  The analyzer treats aria-description as an extension.
 
 Coverage follows the [AccName 1.2 computation steps](https://www.w3.org/TR/accname-1.2/#computation-steps),
 [HTML-AAM name mappings](https://www.w3.org/TR/html-aam-1.0/#accessible-name-and-description-computation),

@@ -13,5 +13,7 @@ removal or semantic changes require a schema increment. Tool version follows the
 module version. Severity ordering is info < warning < error. Source locations
 are explicitly unknown. Custom rule IDs must be nonempty and unique.
 
-The default registry contains ten HTML, six ARIA and five keyboard rules.
+The default registry contains ten HTML, eight ARIA and five keyboard rules.
+The ARIA validator and embedded listbox computation share an ownership tree.
+Invalid edges leave prior ownership intact.
 Contrast is a separate API because static HTML does not supply computed colors.

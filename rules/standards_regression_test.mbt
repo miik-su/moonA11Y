@@ -21,3 +21,14 @@ test "built-in rules use HTML name fallbacks and reject prohibited ARIA labels" 
     .any(f => f.rule_id == "ARIA005" && Some(f.node) == doc.by_id("splitter")),
   )
 }
+
+///|
+test "registry reports and configures structural ARIA findings" {
+  let doc = @parser.parse("<div role=tab></div><div role=tree></div>").document
+  let registry = @rules.registry()
+  let findings = registry.analyze(doc)
+  assert_true(findings.iter().any(f => f.rule_id == "ARIA007"))
+  assert_true(findings.iter().any(f => f.rule_id == "ARIA008"))
+  assert_true(registry.find("ARIA007") is Some(_))
+  assert_true(registry.find("ARIA008") is Some(_))
+}

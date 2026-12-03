@@ -8,6 +8,8 @@ pub fn register_aria(registry : @engine.Registry) -> Unit {
       ("ARIA004", "Role compatibility"),
       ("ARIA005", "Required properties"),
       ("ARIA006", "ID references"),
+      ("ARIA007", "Required context role"),
+      ("ARIA008", "Required owned role"),
     ] {
     let _ = registry.register({
       id,

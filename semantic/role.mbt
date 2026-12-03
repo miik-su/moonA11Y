@@ -73,8 +73,19 @@ pub fn native_role(doc : @model.Document, index : Int32) -> String? {
     "ul" | "ol" => Some("list")
     "li" => Some("listitem")
     "table" => Some("table")
+    "figure" => Some("figure")
+    "thead" | "tbody" | "tfoot" => Some("rowgroup")
     "tr" => Some("row")
     "td" => Some("cell")
+    "th" =>
+      Some(
+        if n.attributes.get("scope") == Some("row") ||
+          n.attributes.get("scope") == Some("rowgroup") {
+          "rowheader"
+        } else {
+          "columnheader"
+        },
+      )
     _ => None
   }
 }

@@ -3,7 +3,7 @@
 MoonA11y is a MoonBit static accessibility toolkit that adapts existing MoonBit
 HTML5 parsing into an indexed document model and applies reusable semantic,
 name, ARIA and keyboard checks. Its core contribution is accessibility analysis,
-not another generic HTML parser. There are 21 built-in rules and a custom-rule
+not another generic HTML parser. There are 23 built-in rules and a custom-rule
 registry with deterministic reports, severity configuration and disabled rules.
 
 The CLI handles explicit file batches, text/JSON reporting, configuration errors

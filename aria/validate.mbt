@@ -24,6 +24,9 @@ pub fn validate(doc : @model.Document) -> Array[Issue] {
       })
     }
     let role = @semantic.role(doc, i)
+    if explicit is Some(r) {
+      check_role_structure(doc, ownership, i, r, out)
+    }
     for key, value in n.attributes {
       if !key.has_prefix("aria-") {
         continue
