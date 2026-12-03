@@ -12,22 +12,29 @@ browser accessibility tree, WCAG certification or screen reader simulator.
   The upstream parser allocates before node/depth validation. This is not an
   execution-time or upstream memory guarantee. Use process limits for untrusted
   batch workloads. 100 explicit file paths maximum per invocation.
-- Name computation: supported author IDREF names, aria-label, native labels,
-  image alt, input button values, fieldset legend, supported name-from-content
-  roles, and title. A directly referenced hidden name or description root can
+- Name computation covers author IDREF names, aria-label, native labels,
+  image and area alt, input button values, fieldset legend, table caption,
+  supported name-from-content roles, title and text-control placeholder fallbacks.
+  Supported embedded controls contribute static textbox and range values.
+  A directly referenced hidden name or description root can
   contribute its hidden subtree. Visible roots skip hidden descendants.
   Path protection and a
   40000-visit budget / 128-call limit prevent reference recursion. Truncation
   is exposed. Not implemented: computed CSS, pseudo-elements, shadow DOM,
-  SVG naming, complete embedded-widget values, all host-language naming rules,
-  or every role's naming prohibitions. Inline text node spacing is normalized
+  SVG naming, embedded selected-option and live control values, and all
+  host-language mappings. Inline text node spacing is normalized
   with separators, which may differ from browser text alternatives.
 - ARIA: concrete 1.2 role token fallback, property/value definitions, selected
-  role compatibility, selected required properties, missing/repeated IDREFs.
+  role compatibility and required properties, naming prohibitions for mapped
+  roles, missing/repeated IDREFs and selected explicit ownership conflicts.
   Compatibility returns unknown for roles without metadata. No complete role
   ownership/context, implicit state inheritance, presentational-role conflict
   resolution, or ARIA-in-HTML prohibited-role matrix. aria-description is
   supported as an extension; it is not a 1.2 conformance claim.
+
+Coverage follows the [AccName 1.2 computation steps](https://www.w3.org/TR/accname-1.2/#computation-steps),
+[HTML-AAM name mappings](https://www.w3.org/TR/html-aam-1.0/#accessible-name-and-description-computation),
+and [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/).
 - Keyboard findings are manual-review warnings. Roving tabindex, event handler
   behavior and actual tab order require runtime testing. Negative tabindex on a
   custom widget is accepted as a programmatic focus mechanism.

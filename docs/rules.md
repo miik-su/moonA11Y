@@ -17,7 +17,7 @@
 | ARIA003 | Invalid property value or inconsistent explicit numeric bounds | error |
 | ARIA004 | Unsupported property on covered role | error |
 | ARIA005 | Missing covered required property | error |
-| ARIA006 | Missing/repeated ID reference | error |
+| ARIA006 | Missing/repeated ID reference or conflicting explicit ownership | error |
 | KEY001 | Positive tabindex | warning |
 | KEY002 | Custom widget without static focus mechanism | warning |
 | KEY003 | Presentational role on explicit focus target | warning |
