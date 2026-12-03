@@ -24,6 +24,14 @@ pub fn validate(doc : @model.Document) -> Array[Issue] {
       })
     }
     let role = @semantic.role(doc, i)
+    if !doc.hidden(i) &&
+      !check_active_descendant(doc, ownership, i, role.unwrap_or("")) {
+      out.push({
+        rule_id: "ARIA006",
+        node: i,
+        message: "aria-activedescendant must refer to an owned descendant or a descendant of an eligible controlled element",
+      })
+    }
     if explicit is Some(r) {
       check_role_structure(doc, ownership, i, r, out)
     }

@@ -17,7 +17,7 @@
 | ARIA003 | Invalid property value or inconsistent explicit numeric bounds | error |
 | ARIA004 | Unsupported property on covered role | error |
 | ARIA005 | Missing covered required property | error |
-| ARIA006 | Missing/repeated ID reference, conflicting ownership, or ownership cycle | error |
+| ARIA006 | Missing/repeated ID reference, invalid active descendant, or invalid ownership edge | error |
 | ARIA007 | Missing required context role for a covered explicit ARIA role | error |
 | ARIA008 | Missing required owned role for a covered explicit ARIA role | error |
 | KEY001 | Positive tabindex | warning |

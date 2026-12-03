@@ -26,3 +26,21 @@ test "multi-element ownership cycle rejects the closing edge" {
   assert_eq(issues[0].node, doc.by_id("c").unwrap())
   assert_true(issues[0].message.contains("cycle"))
 }
+
+///|
+test "active descendant follows owned children and eligible controlled popups" {
+  let doc = @parser.parse(
+      "<div id=logical role=listbox aria-owns=outside aria-activedescendant=outside></div>" +
+      "<div id=outside role=option>Owned</div>" +
+      "<input id=combo role=combobox aria-expanded=true aria-controls=popup aria-activedescendant=choice>" +
+      "<div id=popup role=listbox><div id=choice role=option>Choice</div></div>" +
+      "<div id=wrong role=listbox aria-controls=popup aria-activedescendant=choice><div role=option>Local</div></div>" +
+      "<div id=self role=listbox aria-activedescendant=self><div role=option>Local</div></div>",
+    ).document
+  let nodes = @aria.validate(doc)
+    .iter()
+    .filter(i => i.rule_id == "ARIA006")
+    .map(i => i.node)
+    .collect()
+  assert_eq(nodes, [doc.by_id("wrong").unwrap(), doc.by_id("self").unwrap()])
+}
