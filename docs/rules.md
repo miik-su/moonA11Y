@@ -14,7 +14,7 @@
 | HTML010 | Missing html language | error |
 | ARIA001 | No recognized concrete role token | error |
 | ARIA002 | Unknown property | error |
-| ARIA003 | Invalid property value | error |
+| ARIA003 | Invalid property value or inconsistent explicit numeric bounds | error |
 | ARIA004 | Unsupported property on covered role | error |
 | ARIA005 | Missing covered required property | error |
 | ARIA006 | Missing/repeated ID reference | error |

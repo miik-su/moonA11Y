@@ -57,7 +57,7 @@ pub fn validate(doc : @model.Document) -> Array[Issue] {
             })
           }
           if p.kind == Reference || p.kind == References {
-            let seen : Array[String] = []
+            let seen : Map[String, Unit] = Map([])
             for id in @model.tokens(value) {
               if doc.by_id(id) is None || seen.contains(id) {
                 out.push({
@@ -66,11 +66,14 @@ pub fn validate(doc : @model.Document) -> Array[Issue] {
                   message: "Missing or repeated ID reference: " + id,
                 })
               }
-              seen.push(id)
+              seen[id] = ()
             }
           }
         }
       }
+    }
+    if range_error(doc, i) is Some(message) {
+      out.push({ rule_id: "ARIA003", node: i, message, })
     }
     if explicit is Some(r) {
       for key in required(r) {
