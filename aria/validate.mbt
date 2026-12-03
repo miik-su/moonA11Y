@@ -75,20 +75,24 @@ pub fn validate(doc : @model.Document) -> Array[Issue] {
     if range_error(doc, i) is Some(message) {
       out.push({ rule_id: "ARIA003", node: i, message, })
     }
-    if explicit is Some(r) {
-      for key in required(r) {
-        let native_satisfies = (
-            r == "heading" && @semantic.native_role(doc, i) == Some("heading")
-          ) ||
+    if role is Some(r) {
+      let keys = if r == "separator" &&
+        !doc.hidden(i) &&
+        (@semantic.native_focusable(doc, i) || has_numeric_tabindex(n)) {
+        ["aria-valuenow"]
+      } else if explicit is Some(_) {
+        required(r)
+      } else {
+        []
+      }
+      let native = @semantic.native_role(doc, i)
+      for key in keys {
+        let native_satisfies = native == Some(r) &&
           (
-            (
-              r == "checkbox" ||
-              r == "radio" ||
-              r == "slider" ||
-              r == "spinbutton"
-            ) &&
-            n.tag == "input" &&
-            @semantic.native_role(doc, i) == Some(r)
+            r == "heading" ||
+            r == "meter" ||
+            (n.tag == "input" && ["checkbox", "radio", "slider"].contains(r)) ||
+            (n.tag == "select" && r == "combobox")
           )
         if !native_satisfies && doc.attr(i, key) is None {
           out.push({
@@ -101,4 +105,14 @@ pub fn validate(doc : @model.Document) -> Array[Issue] {
     }
   }
   out
+}
+
+///|
+fn has_numeric_tabindex(node : @model.Node) -> Bool {
+  guard !node.attributes.contains("disabled") &&
+    node.attributes.get("tabindex") is Some(value) else {
+    return false
+  }
+  let _ = @string.parse_int(@model.normalize(value)) catch { _ => return false }
+  true
 }

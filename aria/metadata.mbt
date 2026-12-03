@@ -90,12 +90,18 @@ pub fn supports(role : String, prop : String) -> Bool? {
   }
   let allowed = match role {
     "button" => "aria-expanded aria-pressed"
-    "checkbox" => "aria-checked aria-readonly aria-required"
-    "switch" => "aria-checked aria-readonly"
+    "checkbox" | "switch" =>
+      "aria-checked aria-expanded aria-readonly aria-required"
     "radio" => "aria-checked aria-posinset aria-setsize"
     "heading" => "aria-level"
-    "slider" | "spinbutton" =>
-      "aria-valuemin aria-valuemax aria-valuenow aria-valuetext aria-orientation aria-readonly aria-required"
+    "slider" =>
+      "aria-valuemin aria-valuemax aria-valuenow aria-valuetext aria-orientation aria-readonly"
+    "spinbutton" =>
+      "aria-valuemin aria-valuemax aria-valuenow aria-valuetext aria-activedescendant aria-readonly aria-required"
+    "separator" | "scrollbar" =>
+      "aria-valuemin aria-valuemax aria-valuenow aria-valuetext aria-orientation"
+    "combobox" =>
+      "aria-activedescendant aria-autocomplete aria-expanded aria-readonly aria-required"
     "textbox" | "searchbox" =>
       "aria-activedescendant aria-autocomplete aria-multiline aria-placeholder aria-readonly aria-required"
     "link" => "aria-expanded"
@@ -112,7 +118,7 @@ pub fn required(role : String) -> Array[String] {
     "checkbox" | "radio" | "switch" | "menuitemcheckbox" | "menuitemradio" =>
       ["aria-checked"]
     "heading" => ["aria-level"]
-    "slider" | "spinbutton" => ["aria-valuenow"]
+    "slider" | "meter" => ["aria-valuenow"]
     "scrollbar" => ["aria-controls", "aria-valuenow"]
     "combobox" => ["aria-controls", "aria-expanded"]
     _ => []
@@ -123,10 +129,14 @@ pub fn required(role : String) -> Array[String] {
 pub fn valid_value(prop : Property, value : String) -> Bool {
   match prop.kind {
     Text =>
-      if prop.name == "aria-relevant" {
+      if prop.name == "aria-relevant" || prop.name == "aria-dropeffect" {
+        let allowed = if prop.name == "aria-relevant" {
+          ["additions", "removals", "text", "all"]
+        } else {
+          ["copy", "execute", "link", "move", "none", "popup"]
+        }
         let ts = @model.tokens(value)
-        ts.length() > 0 &&
-        ts.iter().all(t => ["additions", "removals", "text", "all"].contains(t))
+        ts.length() > 0 && ts.iter().all(t => allowed.contains(t))
       } else {
         true
       }
@@ -140,6 +150,8 @@ pub fn valid_value(prop : Property, value : String) -> Bool {
           prop.name == "aria-rowcount" ||
           prop.name == "aria-setsize" {
           n == -1 || n > 0
+        } else if prop.name == "aria-rowspan" {
+          n >= 0
         } else {
           n > 0
         }
