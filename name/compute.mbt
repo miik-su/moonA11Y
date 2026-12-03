@@ -9,6 +9,7 @@ pub(all) struct Name {
 ///|
 priv struct Context {
   doc : @model.Document
+  widget_root : Int32?
   path : Array[Int32]
   mut budget : Int32
   mut truncated : Bool
@@ -74,6 +75,11 @@ fn Context::calculate(
     let text = @model.normalize(parts.join(" "))
     if text != "" {
       return (text, "aria-labelledby")
+    }
+  }
+  if contents && self.widget_root is Some(root) && i != root {
+    if embedded_value(self.doc, i, n) is Some(value) {
+      return (value, "embedded-value")
     }
   }
   if self.doc.attr(i, "aria-label") is Some(label) &&
@@ -197,10 +203,22 @@ fn Context::calculate(
 ///|
 /// Static subset of AccName 1.2; truncated results require manual review.
 pub fn compute(doc : @model.Document, index : Int32) -> Name {
-  if @semantic.prohibits_name(name_role(doc, index)) {
+  let role = name_role(doc, index)
+  if @semantic.prohibits_name(role) {
     return { text: "", source: "none", truncated: false, }
   }
-  let ctx = Context::{ doc, path: [], budget: 40000, truncated: false, }
+  let widget_root = if @semantic.interactive_role(role) {
+    Some(index)
+  } else {
+    None
+  }
+  let ctx = Context::{
+    doc,
+    widget_root,
+    path: [],
+    budget: 40000,
+    truncated: false,
+  }
   let (text, source) = ctx.compute(index, false, false, false, None)
   { text: @model.normalize(text), source, truncated: ctx.truncated, }
 }
@@ -217,7 +235,13 @@ fn name_role(doc : @model.Document, index : Int32) -> String {
 
 ///|
 pub fn description(doc : @model.Document, index : Int32) -> Name {
-  let ctx = Context::{ doc, path: [], budget: 40000, truncated: false, }
+  let ctx = Context::{
+    doc,
+    widget_root: None,
+    path: [],
+    budget: 40000,
+    truncated: false,
+  }
   let refs = @model.tokens(doc.attr(index, "aria-describedby").unwrap_or(""))
   let parts : Array[String] = []
   let seen : Map[Int32, Unit] = Map([])
