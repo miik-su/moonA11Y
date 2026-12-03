@@ -10,6 +10,7 @@ pub(all) struct Name {
 priv struct Context {
   doc : @model.Document
   widget_root : Int32?
+  mut ownership : @semantic.Ownership?
   path : Array[Int32]
   mut budget : Int32
   mut truncated : Bool
@@ -226,6 +227,7 @@ pub fn compute(doc : @model.Document, index : Int32) -> Name {
   let ctx = Context::{
     doc,
     widget_root,
+    ownership: None,
     path: [],
     budget: 40000,
     truncated: false,
@@ -249,6 +251,7 @@ pub fn description(doc : @model.Document, index : Int32) -> Name {
   let ctx = Context::{
     doc,
     widget_root: None,
+    ownership: None,
     path: [],
     budget: 40000,
     truncated: false,

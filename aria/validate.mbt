@@ -9,7 +9,7 @@ pub(all) struct Issue {
 ///|
 pub fn validate(doc : @model.Document) -> Array[Issue] {
   let out : Array[Issue] = []
-  let owners : Map[Int32, Int32] = Map([])
+  let ownership = @semantic.Ownership::new(doc)
   for i in 0..<doc.length() {
     let n = doc.node(i).unwrap()
     if n.tag == "" {
@@ -57,7 +57,7 @@ pub fn validate(doc : @model.Document) -> Array[Issue] {
               message: key + " is unsupported on " + r,
             })
           }
-          if p.kind == Reference || p.kind == References {
+          if key != "aria-owns" && (p.kind == Reference || p.kind == References) {
             let seen : Map[String, Unit] = Map([])
             for id in @model.tokens(value) {
               let target = doc.by_id(id)
@@ -67,24 +67,6 @@ pub fn validate(doc : @model.Document) -> Array[Issue] {
                   node: i,
                   message: "Missing or repeated ID reference: " + id,
                 })
-              } else if key == "aria-owns" && target is Some(owned) {
-                let message = if owns_ancestor(doc, i, owned) {
-                  Some(
-                    "aria-owns references its own element or a DOM ancestor: " +
-                    id,
-                  )
-                } else if owners.contains(owned) {
-                  Some(
-                    "aria-owns names an element with another explicit owner: " +
-                    id,
-                  )
-                } else {
-                  owners[owned] = i
-                  None
-                }
-                if message is Some(message) {
-                  out.push({ rule_id: "ARIA006", node: i, message, })
-                }
               }
               seen[id] = ()
             }
@@ -124,18 +106,10 @@ pub fn validate(doc : @model.Document) -> Array[Issue] {
       }
     }
   }
-  out
-}
-
-///|
-fn owns_ancestor(doc : @model.Document, index : Int32, target : Int32) -> Bool {
-  for current = Some(index); current is Some(i); {
-    if i == target {
-      return true
-    }
-    continue doc.node(i).bind(node => node.parent)
+  for issue in ownership.issues() {
+    out.push({ rule_id: "ARIA006", node: issue.node, message: issue.message, })
   }
-  false
+  out
 }
 
 ///|

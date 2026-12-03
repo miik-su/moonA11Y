@@ -83,15 +83,14 @@ fn Context::push_option_children(
   disabled : Bool,
   stack : Array[(Int32, Bool)],
 ) -> Unit {
-  if !native {
-    let ids = @model.tokens(self.doc.attr(parent, "aria-owns").unwrap_or(""))
-    for i = ids.length() - 1; i >= 0; i = i - 1 {
-      if self.doc.by_id(ids[i]) is Some(id) {
-        stack.push((id, false))
-      }
+  let children = if native {
+    self.doc.children(parent)
+  } else {
+    if self.ownership is None {
+      self.ownership = Some(@semantic.Ownership::new(self.doc))
     }
+    self.ownership.unwrap().children(parent)
   }
-  let children = self.doc.children(parent)
   for i = children.length() - 1; i >= 0; i = i - 1 {
     stack.push((children[i], disabled))
   }

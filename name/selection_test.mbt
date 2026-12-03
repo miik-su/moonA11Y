@@ -43,7 +43,7 @@ test "embedded ARIA listbox uses selected options and logical ownership" {
     ).document
   assert_eq(
     @name.compute(doc, doc.by_id("b").unwrap()).text,
-    "Send to Alice Bob",
+    "Send to Bob Alice",
   )
   assert_eq(@name.compute(doc, doc.by_id("list").unwrap()).text, "Recipients")
 }
