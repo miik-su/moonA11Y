@@ -157,7 +157,7 @@ fn Context::calculate(
       }
     }
   }
-  let role = @semantic.role(self.doc, i).unwrap_or("")
+  let role = name_role(self.doc, i)
   if contents ||
     @model.tokens(
       "button link heading checkbox radio switch menuitem menuitemcheckbox menuitemradio option tab treeitem cell gridcell rowheader columnheader",
@@ -197,9 +197,22 @@ fn Context::calculate(
 ///|
 /// Static subset of AccName 1.2; truncated results require manual review.
 pub fn compute(doc : @model.Document, index : Int32) -> Name {
+  if @semantic.prohibits_name(name_role(doc, index)) {
+    return { text: "", source: "none", truncated: false, }
+  }
   let ctx = Context::{ doc, path: [], budget: 40000, truncated: false, }
   let (text, source) = ctx.compute(index, false, false, false, None)
   { text: @model.normalize(text), source, truncated: ctx.truncated, }
+}
+
+///|
+fn name_role(doc : @model.Document, index : Int32) -> String {
+  let role = @semantic.role(doc, index).unwrap_or("")
+  if (role == "presentation" || role == "none") &&
+    @semantic.native_focusable(doc, index) {
+    return @semantic.native_role(doc, index).unwrap_or("")
+  }
+  role
 }
 
 ///|

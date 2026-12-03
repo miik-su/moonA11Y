@@ -81,6 +81,10 @@ pub fn property(name : String) -> Property? {
 ///|
 /// Returns None when compatibility metadata has not yet been implemented.
 pub fn supports(role : String, prop : String) -> Bool? {
+  if (prop == "aria-label" || prop == "aria-labelledby") &&
+    @semantic.prohibits_name(role) {
+    return Some(false)
+  }
   if property(prop) is Some(p) && p.global {
     return Some(true)
   }

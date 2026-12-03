@@ -28,7 +28,9 @@ pub fn native_role(doc : @model.Document, index : Int32) -> String? {
         None
       }
     "img" =>
-      if n.attributes.get("alt") == Some("") {
+      if n.attributes.get("alt").map(@model.normalize) == Some("") &&
+        !n.attributes.contains("aria-label") &&
+        !n.attributes.contains("aria-labelledby") {
         Some("presentation")
       } else {
         Some("img")
@@ -53,6 +55,17 @@ pub fn native_role(doc : @model.Document, index : Int32) -> String? {
         Some("combobox")
       }
     "main" => Some("main")
+    "div" | "span" => Some("generic")
+    "p" => Some("paragraph")
+    "caption" | "code" | "strong" => Some(n.tag)
+    "del" => Some("deletion")
+    "em" => Some("emphasis")
+    "ins" => Some("insertion")
+    "sub" => Some("subscript")
+    "sup" => Some("superscript")
+    "meter" | "progress" =>
+      Some(if n.tag == "meter" { "meter" } else { "progressbar" })
+    "hr" => Some("separator")
     "nav" => Some("navigation")
     "aside" => Some("complementary")
     "ul" | "ol" => Some("list")
@@ -61,6 +74,26 @@ pub fn native_role(doc : @model.Document, index : Int32) -> String? {
     "tr" => Some("row")
     "td" => Some("cell")
     _ => None
+  }
+}
+
+///|
+/// WAI-ARIA 1.2 roles whose own accessible name is prohibited.
+pub fn prohibits_name(role : String) -> Bool {
+  match role {
+    "caption"
+    | "code"
+    | "deletion"
+    | "emphasis"
+    | "generic"
+    | "insertion"
+    | "none"
+    | "paragraph"
+    | "presentation"
+    | "strong"
+    | "subscript"
+    | "superscript" => true
+    _ => false
   }
 }
 

@@ -14,6 +14,8 @@ pub fn native_focusable(@model.Document, Int32) -> Bool
 
 pub fn native_role(@model.Document, Int32) -> String?
 
+pub fn prohibits_name(String) -> Bool
+
 pub fn role(@model.Document, Int32) -> String?
 
 pub fn valid_role(String) -> Bool
