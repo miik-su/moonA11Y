@@ -7,8 +7,8 @@ test "name priority table from author native and content sources" {
       "<button id=t aria-labelledby=missing aria-label=Fallback></button>", "Fallback",
     ),
     (
-      "<button id=t aria-labelledby=x aria-label=Wrong>Wrong</button><span id=x></span>",
-      "",
+      "<button id=t aria-labelledby=x aria-label=Fallback>Content</button><span id=x></span>",
+      "Fallback",
     ),
     (
       "<button id=t aria-labelledby='x x'></button><span id=x>Once</span>", "Once",

@@ -58,10 +58,10 @@ fn Context::calculate(
   }
   if !referenced && self.doc.attr(i, "aria-labelledby") is Some(refs) {
     let parts : Array[String] = []
-    let seen : Array[Int32] = []
+    let seen : Map[Int32, Unit] = Map([])
     for id in @model.tokens(refs) {
       if self.doc.by_id(id) is Some(target) && !seen.contains(target) {
-        seen.push(target)
+        seen[target] = ()
         // Self reference can use aria-label/content, but cannot recurse labelledby.
         let (text, _) = if target == i {
           self.calculate(i, n, true, include_hidden, true, excluded)
@@ -71,19 +71,27 @@ fn Context::calculate(
         parts.push(text)
       }
     }
-    if seen.length() > 0 {
-      return (@model.normalize(parts.join(" ")), "aria-labelledby")
+    let text = @model.normalize(parts.join(" "))
+    if text != "" {
+      return (text, "aria-labelledby")
     }
   }
   if self.doc.attr(i, "aria-label") is Some(label) &&
     @model.normalize(label) != "" {
     return (@model.normalize(label), "aria-label")
   }
-  if n.tag == "img" ||
-    (n.tag == "input" && self.doc.attr(i, "type") == Some("image")) {
+  if n.tag == "img" || n.tag == "area" {
     if self.doc.attr(i, "alt") is Some(alt) {
-      return (@model.normalize(alt), "alt")
+      let text = @model.normalize(alt)
+      if n.tag == "img" || text != "" {
+        return (text, "alt")
+      }
     }
+  }
+  let input_type = if n.tag == "input" {
+    self.doc.attr(i, "type").unwrap_or("text").to_lower()
+  } else {
+    ""
   }
   if n.tag == "button" ||
     n.tag == "input" ||
@@ -107,27 +115,45 @@ fn Context::calculate(
     if label != "" {
       return (label, "label")
     }
-    if n.tag == "input" {
-      let typ = self.doc.attr(i, "type").unwrap_or("text").to_lower()
-      if typ == "submit" || typ == "reset" || typ == "button" {
-        let fallback = if typ == "submit" {
+    match input_type {
+      "submit" | "reset" | "button" => {
+        let value = self.doc.attr(i, "value")
+        let fallback = if input_type == "submit" {
           "Submit"
-        } else if typ == "reset" {
+        } else if input_type == "reset" {
           "Reset"
         } else {
           ""
         }
-        return (self.doc.attr(i, "value").unwrap_or(fallback), "value")
+        let text = @model.normalize(value.unwrap_or(fallback))
+        if text != "" {
+          return (text, if value is Some(_) { "value" } else { "default" })
+        }
       }
+      "image" => {
+        let text = @model.normalize(self.doc.attr(i, "alt").unwrap_or(""))
+        if text != "" {
+          return (text, "alt")
+        }
+      }
+      _ => ()
     }
   }
-  if n.tag == "fieldset" {
+  let native_caption = match n.tag {
+    "fieldset" => "legend"
+    "table" => "caption"
+    _ => ""
+  }
+  if native_caption != "" {
     for child in self.doc.children(i) {
-      if self.doc.node(child).unwrap().tag == "legend" {
+      if self.doc.node(child).unwrap().tag == native_caption {
         let (text, _) = self.compute(
           child, referenced, include_hidden, true, excluded,
         )
-        return (text, "legend")
+        if @model.normalize(text) != "" {
+          return (text, native_caption)
+        }
+        break
       }
     }
   }
@@ -148,8 +174,22 @@ fn Context::calculate(
       return (text, "contents")
     }
   }
-  if self.doc.attr(i, "title") is Some(title) {
+  if self.doc.attr(i, "title") is Some(title) && @model.normalize(title) != "" {
     return (@model.normalize(title), "title")
+  }
+  if input_type == "image" {
+    return ("Submit", "default")
+  }
+  if n.tag == "textarea" ||
+    ["text", "search", "tel", "url", "email", "password", "number"].contains(
+      input_type,
+    ) {
+    for attribute in ["placeholder", "aria-placeholder"] {
+      let text = @model.normalize(self.doc.attr(i, attribute).unwrap_or(""))
+      if text != "" {
+        return (text, attribute)
+      }
+    }
   }
   ("", "none")
 }
@@ -167,10 +207,10 @@ pub fn description(doc : @model.Document, index : Int32) -> Name {
   let ctx = Context::{ doc, path: [], budget: 40000, truncated: false, }
   let refs = @model.tokens(doc.attr(index, "aria-describedby").unwrap_or(""))
   let parts : Array[String] = []
-  let seen : Array[Int32] = []
+  let seen : Map[Int32, Unit] = Map([])
   for id in refs {
     if doc.by_id(id) is Some(i) && !seen.contains(i) {
-      seen.push(i)
+      seen[i] = ()
       let (text, _) = ctx.compute(i, true, doc.hidden(i), true, None)
       parts.push(text)
     }
