@@ -19,7 +19,10 @@ pub fn check(doc : @model.Document, id : String) -> Array[@engine.Diagnostic] {
           ""
         }
       "KEY002" =>
-        if @semantic.interactive_role(role) && !native && tab is None {
+        if @semantic.interactive_role(role) &&
+          !native &&
+          tab is None &&
+          !(n.tag == "option" && role == "option") {
           "Custom widget has no static focus mechanism; review keyboard implementation"
         } else {
           ""

@@ -15,13 +15,14 @@ browser accessibility tree, WCAG certification or screen reader simulator.
 - Name computation covers author IDREF names, aria-label, native labels,
   image and area alt, input button values, fieldset legend, table caption,
   supported name-from-content roles, title and text-control placeholder fallbacks.
-  Supported embedded controls contribute static textbox and range values.
+  Supported embedded controls contribute static textbox and range values, native
+  select initial selections and ARIA listbox options marked aria-selected.
   A directly referenced hidden name or description root can
   contribute its hidden subtree. Visible roots skip hidden descendants.
   Path protection and a
   40000-visit budget / 128-call limit prevent reference recursion. Truncation
   is exposed. Not implemented: computed CSS, pseudo-elements, shadow DOM,
-  SVG naming, embedded selected-option and live control values, and all
+  SVG naming, live control values, and all
   host-language mappings. Inline text node spacing is normalized
   with separators, which may differ from browser text alternatives.
 - ARIA: concrete 1.2 role token fallback, property/value definitions, selected

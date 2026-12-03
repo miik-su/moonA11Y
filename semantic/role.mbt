@@ -48,6 +48,8 @@ pub fn native_role(doc : @model.Document, index : Int32) -> String? {
         _ => Some("textbox")
       }
     "textarea" => Some("textbox")
+    "option" => Some("option")
+    "optgroup" => Some("group")
     "select" =>
       if n.attributes.contains("multiple") {
         Some("listbox")

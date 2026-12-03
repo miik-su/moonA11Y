@@ -78,6 +78,12 @@ fn Context::calculate(
     }
   }
   if contents && self.widget_root is Some(root) && i != root {
+    if n.tag == "select" || name_role(self.doc, i) == "listbox" {
+      return (
+        self.selection_value(i, n, referenced, include_hidden, excluded),
+        "embedded-value",
+      )
+    }
     if embedded_value(self.doc, i, n) is Some(value) {
       return (value, "embedded-value")
     }
@@ -93,6 +99,11 @@ fn Context::calculate(
         return (text, "alt")
       }
     }
+  }
+  if n.tag == "option" &&
+    self.doc.attr(i, "label") is Some(label) &&
+    @model.normalize(label) != "" {
+    return (@model.normalize(label), "label")
   }
   let input_type = if n.tag == "input" {
     self.doc.attr(i, "type").unwrap_or("text").to_lower()

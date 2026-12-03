@@ -1,6 +1,7 @@
 import {
   "miik-su/moona11y/model",
   "miik-su/moona11y/semantic",
+  "moonbitlang/core/string",
 }
 
 import {
