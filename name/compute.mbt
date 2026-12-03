@@ -19,6 +19,7 @@ fn Context::compute(
   self : Context,
   i : Int32,
   referenced : Bool,
+  include_hidden : Bool,
   contents : Bool,
   excluded : Int32?,
 ) -> (String, String) {
@@ -31,11 +32,13 @@ fn Context::compute(
     return ("", "cycle")
   }
   guard self.doc.node(i) is Some(n) else { return ("", "none") }
-  if !referenced && self.doc.hidden(i) {
+  if !include_hidden && self.doc.hidden(i) {
     return ("", "hidden")
   }
   self.path.push(i)
-  let result = self.calculate(i, n, referenced, contents, excluded)
+  let result = self.calculate(
+    i, n, referenced, include_hidden, contents, excluded,
+  )
   let _ = self.path.pop()
   result
 }
@@ -46,6 +49,7 @@ fn Context::calculate(
   i : Int32,
   n : @model.Node,
   referenced : Bool,
+  include_hidden : Bool,
   contents : Bool,
   excluded : Int32?,
 ) -> (String, String) {
@@ -60,9 +64,9 @@ fn Context::calculate(
         seen.push(target)
         // Self reference can use aria-label/content, but cannot recurse labelledby.
         let (text, _) = if target == i {
-          self.calculate(i, n, true, true, excluded)
+          self.calculate(i, n, true, include_hidden, true, excluded)
         } else {
-          self.compute(target, true, true, excluded)
+          self.compute(target, true, self.doc.hidden(target), true, excluded)
         }
         parts.push(text)
       }
@@ -90,7 +94,13 @@ fn Context::calculate(
     n.tag == "output" {
     let labels : Array[String] = []
     for j in self.doc.labels(i) {
-      let (label, _) = self.compute(j, false, true, Some(i))
+      let (label, _) = self.compute(
+        j,
+        referenced,
+        self.doc.hidden(j),
+        true,
+        Some(i),
+      )
       labels.push(label)
     }
     let label = @model.normalize(labels.join(" "))
@@ -114,7 +124,9 @@ fn Context::calculate(
   if n.tag == "fieldset" {
     for child in self.doc.children(i) {
       if self.doc.node(child).unwrap().tag == "legend" {
-        let (text, _) = self.compute(child, referenced, true, excluded)
+        let (text, _) = self.compute(
+          child, referenced, include_hidden, true, excluded,
+        )
         return (text, "legend")
       }
     }
@@ -126,7 +138,9 @@ fn Context::calculate(
     ).contains(role) {
     let parts : Array[String] = []
     for child in self.doc.children(i) {
-      let (text, _) = self.compute(child, referenced, true, excluded)
+      let (text, _) = self.compute(
+        child, referenced, include_hidden, true, excluded,
+      )
       parts.push(text)
     }
     let text = @model.normalize(parts.join(" "))
@@ -144,7 +158,7 @@ fn Context::calculate(
 /// Static subset of AccName 1.2; truncated results require manual review.
 pub fn compute(doc : @model.Document, index : Int32) -> Name {
   let ctx = Context::{ doc, path: [], budget: 40000, truncated: false, }
-  let (text, source) = ctx.compute(index, false, false, None)
+  let (text, source) = ctx.compute(index, false, false, false, None)
   { text: @model.normalize(text), source, truncated: ctx.truncated, }
 }
 
@@ -157,7 +171,7 @@ pub fn description(doc : @model.Document, index : Int32) -> Name {
   for id in refs {
     if doc.by_id(id) is Some(i) && !seen.contains(i) {
       seen.push(i)
-      let (text, _) = ctx.compute(i, true, true, None)
+      let (text, _) = ctx.compute(i, true, doc.hidden(i), true, None)
       parts.push(text)
     }
   }

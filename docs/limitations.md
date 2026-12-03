@@ -14,8 +14,9 @@ browser accessibility tree, WCAG certification or screen reader simulator.
   batch workloads. 100 explicit file paths maximum per invocation.
 - Name computation: supported author IDREF names, aria-label, native labels,
   image alt, input button values, fieldset legend, supported name-from-content
-  roles, and title. References include statically hidden nodes, normal contents
-  exclude hidden/inert/script/style/template ancestors. Path protection and a
+  roles, and title. A directly referenced hidden name or description root can
+  contribute its hidden subtree. Visible roots skip hidden descendants.
+  Path protection and a
   40000-visit budget / 128-call limit prevent reference recursion. Truncation
   is exposed. Not implemented: computed CSS, pseudo-elements, shadow DOM,
   SVG naming, complete embedded-widget values, all host-language naming rules,
